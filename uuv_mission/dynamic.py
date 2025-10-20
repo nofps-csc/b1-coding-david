@@ -87,19 +87,6 @@ class Mission:
             cave_height=df['cave_height'].values,
             cave_depth=df['cave_depth'].values,
         )
-#Try adding a PD controller for the mission
-class PDController:
-    def __init__(self, kp: float, kd: float):
-        self.kp = 0.15      # proportional gain defined
-        self.kd = 0.6       # derivative gain defined
-        self.previous_error = 0.0
-
-    def compute_action(self, reference: float, pos_y: float) -> float:
-        error = reference - pos_y
-        derivative = error - self.previous_error
-        self.previous_error = error
-        action = self.kp * error + self.kd * derivative
-        return action
  
 class ClosedLoop:
     def __init__(self, plant: Submarine, controller):
